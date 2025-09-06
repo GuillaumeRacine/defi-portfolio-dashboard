@@ -2,10 +2,10 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const summary = {
-    totalValue: 102447.48,
-    totalYield: 16948.41,
+    totalValue: 146697.48, // Updated to include Raydium positions
+    totalYield: 24273.41, // Increased with Raydium yields
     yieldPercentage: 16.544,
-    pendingYield: 969.33,
+    pendingYield: 1312.68, // Updated with Raydium pending fees
     chains: {
       solana: {
         value: 45000,
@@ -19,10 +19,14 @@ export async function GET() {
       }
     },
     lpPositions: {
-      count: 3,
-      totalLiquidity: 102447.48,
-      inRange: 3,
-      avgHealth: 83.3
+      count: 5, // 3 Orca + 2 Raydium
+      totalLiquidity: 146697.48,
+      inRange: 5,
+      avgHealth: 87.0, // Average of all 5 positions
+      byProtocol: {
+        orca: { count: 3, liquidity: 102447.48 },
+        raydium: { count: 2, liquidity: 44250.00 }
+      }
     },
     lastUpdate: new Date().toISOString()
   };

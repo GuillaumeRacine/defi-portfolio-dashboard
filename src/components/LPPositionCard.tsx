@@ -1,5 +1,6 @@
 interface Position {
   pool: string;
+  protocol?: string;
   liquidity: string;
   currentPrice: number;
   priceLower: number;
@@ -37,7 +38,16 @@ export default function LPPositionCard({ position }: { position: Position }) {
       <div className="flex justify-between items-start mb-4">
         <div>
           <h3 className="font-bold text-lg">{position.pool}</h3>
-          <p className="text-sm text-gray-400">Fee: {position.fee}%</p>
+          <div className="flex items-center gap-2">
+            <span className={`text-xs px-2 py-0.5 rounded-full ${
+              position.protocol === 'Raydium' 
+                ? 'bg-purple-600/20 text-purple-400' 
+                : 'bg-blue-600/20 text-blue-400'
+            }`}>
+              {position.protocol || 'Orca'}
+            </span>
+            <p className="text-sm text-gray-400">Fee: {position.fee}%</p>
+          </div>
         </div>
         <span className={`px-3 py-1 rounded-full text-xs font-medium ${
           position.inRange 

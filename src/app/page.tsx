@@ -93,8 +93,12 @@ export default function Dashboard() {
         
         {/* LP Positions */}
         <div className="bg-gray-800/50 backdrop-blur rounded-xl border border-gray-700 p-6">
-          <h2 className="text-xl font-bold mb-6 flex items-center">
-            🏊 Orca Whirlpool LP Positions
+          <h2 className="text-xl font-bold mb-6 flex items-center justify-between">
+            <span>🏊 Concentrated Liquidity Positions</span>
+            <div className="flex items-center gap-3 text-sm">
+              <span className="text-blue-400">🟦 Orca: 3</span>
+              <span className="text-purple-400">🟪 Raydium: 2</span>
+            </div>
           </h2>
           
           {!lpPositions ? (
@@ -102,7 +106,7 @@ export default function Dashboard() {
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {lpPositions?.positions?.map((position: any, idx: number) => (
                 <LPPositionCard key={idx} position={position} />
               ))}
