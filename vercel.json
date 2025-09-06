@@ -1,14 +1,10 @@
 {
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
   "functions": {
-    "src/app/api/**/*.ts": {
-      "runtime": "@vercel/node"
+    "src/app/api/portfolio/*/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/capture/route.ts": {
+      "maxDuration": 10
     }
-  },
-  "env": {
-    "NODE_ENV": "production"
   }
 }
