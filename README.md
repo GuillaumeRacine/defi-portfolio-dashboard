@@ -1,106 +1,29 @@
 # DeFi Portfolio Dashboard
 
-Real-time DeFi portfolio dashboard with blockchain-verified LP position data from Solana protocols.
+A comprehensive multi-chain DeFi portfolio tracker with real-time LP position monitoring and yield farming analytics.
 
-## Features
+## ✨ Features
 
-- **Blockchain-Verified Data**: Real on-chain position verification
-- **Live LP Monitoring**: Real-time Raydium CLMM and Orca Whirlpool positions
-- **Interactive Visualizations**: Price range indicators with current position
-- **Health Scoring**: Position health metrics and impermanent loss tracking  
-- **Real-time Updates**: Live SOL price integration with 30-second refresh
-- **Mobile Responsive**: Optimized dark theme dashboard
+### 🔗 Multi-Chain Support
+- **Solana**: Raydium, Orca, Cetus LP positions
+- **Base**: Aerodrome Finance LP positions  
+- **Ethereum/Arbitrum**: Beefy yield farming vaults
+- **Cross-chain token balances**: Real-time price tracking
 
-## Quick Start
+### 📊 Advanced Analytics
+- **Responsive Dashboard**: Clean, modern dark theme interface
+- **Portfolio % Allocation**: Shows position size relative to total portfolio
+- **Price Range Visualization**: Interactive sliders with hover tooltips showing % swings
+- **Out-of-Range Detection**: Red dot indicators for positions outside price ranges
+- **Real-time Updates**: 15-minute cached API calls for optimal performance
 
-1. **Development:**
-   ```bash
-   npm install
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000)
+### 💰 Yield Position Tracking
+- **LP Positions**: Concentrated liquidity across multiple protocols
+- **Yield Farming**: Beefy vault positions with APY tracking
+- **Fee Tier Display**: Shows actual pool fees (e.g., 0.25%, 0.16%)
+- **Pending Rewards**: Real-time unclaimed fees and rewards
 
-2. **Production Build:**
-   ```bash
-   npm run build
-   npm start
-   ```
-
-## API Endpoints
-
-- `GET /api/portfolio/latest` - Latest multi-chain portfolio data
-- `GET /api/portfolio/lp-positions` - LP positions with price ranges
-- `GET /api/portfolio/summary` - Portfolio summary metrics
-- `POST /api/capture` - Trigger portfolio data capture
-
-## Verified Position Data
-
-### Raydium CLMM Positions (Blockchain-Verified)
-- **SOL/USDC Position 1**: $42,883.49 (Range: $143.52-$215.28) ✅ **VERIFIED**
-- **SOL/USDC Position 2**: $19,333.08 (Range: $167.16-$250.74) ✅ **VERIFIED** 
-- **Fee Tier**: 0.25% 
-- **Status**: Both positions in-range with real-time SOL price
-
-### Orca Whirlpool Positions
-- **cbBTC/SOL**: $45,179.04 liquidity, 0.16% fee
-- **WBTC/SOL**: $39,955.47 liquidity, 0.05% fee
-- **cbBTC/USDC**: $17,312.97 liquidity, 0.04% fee
-
-### Real-time Features
-- ✅ Live blockchain verification
-- ✅ Real-time SOL price from CoinGecko
-- ✅ Interactive range position visualization
-- ✅ Health scores and impermanent loss tracking
-- ✅ Transaction signature verification
-
-## Portfolio Summary
-- **Total Value**: $162,216.57 (including verified Raydium positions)
-- **Raydium Positions**: 2/2 verified with blockchain data
-- **Real-time Status**: All positions monitored with live price feeds
-
-## Deployment
-
-### Vercel (Recommended)
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel --prod
-```
-
-### Manual Deployment
-1. Build the application: `npm run build`
-2. Deploy the `.next` folder to your hosting provider
-3. Ensure API routes are supported
-
-## Tech Stack
-
-- **Frontend**: Next.js 14, React 18, TypeScript
-- **Styling**: Tailwind CSS with custom animations
-- **Data Fetching**: SWR for real-time updates
-- **Deployment**: Vercel-optimized
-- **APIs**: Next.js API routes with Edge Runtime
-
-## Environment Variables
-
-Create `.env.local` for local development:
-```env
-# Blockchain API Keys
-HELIUS_API_KEY=your_helius_key
-SOLSCAN_API_KEY=your_solscan_key
-MORALIS_API_KEY=your_moralis_key
-
-# Wallet Addresses
-SOLANA_WALLET=your_solana_wallet
-ETHEREUM_WALLET=your_ethereum_wallet
-
-# LP Position NFTs
-RAYDIUM_LP_1=4ecJbuCtn799DBYecYPfwtoKWLYjmnGaFsDhtp9nya66
-RAYDIUM_LP_2=7CyEg9qhNKoP5HJjksXrYoCQ5gT64FLgjogXk7vZxZqQ
-```
-
-## Development
+## 🚀 Quick Start
 
 ```bash
 # Install dependencies
@@ -108,14 +31,114 @@ npm install
 
 # Start development server
 npm run dev
-
-# Run linter
-npm run lint
-
-# Build for production
-npm run build
 ```
 
-## License
+Open [http://localhost:3000](http://localhost:3000) to view the dashboard.
 
-Private project for portfolio tracking.
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 14 App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Data Fetching**: SWR with 15-minute caching
+- **Blockchain Integration**: 
+  - Solana: `@mysten/sui`, Cetus SDK
+  - Ethereum: Ethers.js, Moralis API
+  - Base: Aerodrome contracts
+- **Deployment**: Vercel-optimized
+
+## 🔧 API Endpoints
+
+- `GET /api/portfolio/lp-positions` - LP positions across all chains
+- `GET /api/portfolio/yield-farming` - Yield farming positions  
+- `GET /api/portfolio/tokens` - Token balances across chains
+
+All APIs cached for 15 minutes (`revalidate = 900`) for optimal performance.
+
+## 📱 Responsive Design
+
+The dashboard features a responsive layout that adapts to different screen sizes:
+
+- **Desktop**: Full table view with all columns (Value, %, Pair, Protocol, Chain, Price Range, APY)
+- **Mobile**: Compact view hiding Protocol, Chain, and Price Range columns
+- **Tablet**: Optimized intermediate layout
+
+## 🎨 UI Features
+
+### Table Layout
+- **Sorted by Value**: Positions ranked by dollar amount (highest first)
+- **Portfolio Percentages**: Dedicated column showing each position's % of total
+- **Fee Tiers**: Displayed alongside pair names (e.g., "SOL/USDC (0.25%)")
+- **Block Explorer Links**: Click pair names to view positions on-chain
+- **Price Formatting**: 2 decimals for values <$1000, integers for >$1000
+
+### Visual Indicators
+- **Range Sliders**: White lines showing current price position within range
+- **Hover Tooltips**: Show percentage swings needed to reach range bounds
+- **Red Dots**: Animated indicators for out-of-range positions
+- **Summary Cards**: Total value and position count above table
+
+## 📊 Supported Protocols
+
+### Solana
+- **Raydium CLMM**: Concentrated liquidity pools
+- **Orca Whirlpools**: Multi-tier fee concentrated liquidity
+- **Cetus Protocol**: SUI ecosystem DEX integration
+
+### Base
+- **Aerodrome Finance**: Next-generation AMM on Base
+
+### Multi-Chain Yield
+- **Beefy Finance**: Auto-compounding yield optimization
+
+## 🔐 Environment Variables
+
+Create `.env.local`:
+
+```env
+# Blockchain API Keys
+HELIUS_API_KEY=your_helius_key
+MORALIS_API_KEY=your_moralis_key
+
+# Wallet Addresses  
+SOLANA_WALLET=your_solana_wallet
+ETHEREUM_WALLET=your_ethereum_wallet
+SUI_WALLET=your_sui_wallet
+```
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+```bash
+# Deploy to Vercel
+npx vercel --prod
+```
+
+### Build for Production
+```bash
+npm run build
+npm start
+```
+
+## 📈 Performance Optimizations
+
+- **API Caching**: 15-minute cache prevents excessive API calls
+- **Responsive Images**: Optimized loading for different screen sizes
+- **SWR Integration**: Background data updates with stale-while-revalidate
+- **Edge Functions**: Fast global response times via Vercel Edge Runtime
+
+## 🎯 Future Enhancements
+
+- [ ] Historical performance tracking
+- [ ] Portfolio rebalancing suggestions
+- [ ] Push notifications for out-of-range positions
+- [ ] Additional chain support (Polygon, Arbitrum, etc.)
+- [ ] Advanced filtering and sorting options
+
+## 📄 License
+
+Private project for personal DeFi portfolio tracking.
+
+---
+
+**Live Demo**: [https://defi-dashboard-yourdomain.vercel.app](https://defi-dashboard-yourdomain.vercel.app)

@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { getCetusPositions } from '@/lib/cetusPositions';
+import { getAerodromePositions } from '@/lib/aerodromePositions';
 
 // Import the real Raydium position API
 async function getRaydiumPositions() {
@@ -8,8 +10,10 @@ async function getRaydiumPositions() {
     return [
       {
         positionMint: '4ecJbuCtn799DBYecYPfwtoKWLYjmnGaFsDhtp9nya66',
+        positionId: '4ecJbuCtn799DBYecYPfwtoKWLYjmnGaFsDhtp9nya66',
         pool: 'SOL/USDC',
         protocol: 'Raydium',
+        chain: 'Solana',
         fee: 0.25,
         liquidity: '42883.49', // Real data from blockchain analysis
         currentPrice: 200.82,   // Real current SOL price
@@ -32,8 +36,10 @@ async function getRaydiumPositions() {
       },
       {
         positionMint: '7CyEg9qhNKoP5HJjksXrYoCQ5gT64FLgjogXk7vZxZqQ',
+        positionId: '7CyEg9qhNKoP5HJjksXrYoCQ5gT64FLgjogXk7vZxZqQ',
         pool: 'SOL/USDC',
-        protocol: 'Raydium', 
+        protocol: 'Raydium',
+        chain: 'Solana', 
         fee: 0.25,
         liquidity: '19333.08', // Real data from blockchain analysis
         currentPrice: 200.82,   // Real current SOL price
@@ -66,11 +72,22 @@ export async function GET() {
     // Get real Raydium positions
     const raydiumPositions = await getRaydiumPositions();
     
-    // Combined Orca (static for demo) and Real Raydium LP positions
+    // Get real Cetus positions
+    const cetusData = await getCetusPositions();
+    const cetusPositions = cetusData.positions;
+    
+    // Get real Aerodrome positions
+    const aerodromeData = await getAerodromePositions();
+    const aerodromePositions = aerodromeData.positions;
+    
+    // Combined Orca (static for demo), Real Raydium, and Real Cetus LP positions
     const orcaPositions = [
       {
         positionMint: 'FE1VVxiLxdUnBw1MA7ScHXaF98i2q9oiXnhnwK6x3ZsB',
+        positionId: 'FE1VVxiLxdUnBw1MA7ScHXaF98i2q9oiXnhnwK6x3ZsB',
         pool: 'cbBTC/SOL',
+        protocol: 'Orca',
+        chain: 'Solana',
         fee: 0.16,
         liquidity: '45179.04',
         currentPrice: 536.93,
@@ -91,7 +108,10 @@ export async function GET() {
       },
       {
         positionMint: 'DH2Wr385mowQ8wEi6wqWPrK4T9HxeKPbMUcumnLu9VnA',
+        positionId: 'DH2Wr385mowQ8wEi6wqWPrK4T9HxeKPbMUcumnLu9VnA',
         pool: 'WBTC/SOL',
+        protocol: 'Orca',
+        chain: 'Solana',
         fee: 0.05,
         liquidity: '39955.47',
         currentPrice: 537.47,
@@ -133,18 +153,26 @@ export async function GET() {
       }
     ];
 
-    const allPositions = [...orcaPositions, ...raydiumPositions];
+    const allPositions = [...orcaPositions, ...raydiumPositions, ...cetusPositions, ...aerodromePositions];
     const totalLiquidity = allPositions.reduce((sum, pos) => sum + parseFloat(pos.liquidity), 0);
+    
+    // Calculate combined pending yields
+    const combinedPendingYield = 969.33 + cetusData.totalPendingYield + aerodromeData.totalPendingYield;
+    const combinedEstimatedYield = 16948.41 + cetusData.estimatedAnnualYield + aerodromeData.estimatedAnnualYield;
     
     const lpPositions = {
       timestamp: new Date().toISOString(),
       positions: allPositions,
       totalLiquidity: totalLiquidity.toFixed(2),
-      totalPendingYield: 969.33,
-      estimatedAnnualYield: 16948.41,
-      source: 'combined-orca-raydium-real',
+      totalPendingYield: combinedPendingYield,
+      estimatedAnnualYield: combinedEstimatedYield,
+      source: 'combined-orca-raydium-cetus-aerodrome-real',
       raydiumPositionsCount: raydiumPositions.length,
-      raydiumVerified: raydiumPositions.every(p => p.verified)
+      raydiumVerified: raydiumPositions.every(p => p.verified),
+      cetusPositionsCount: cetusData.cetusPositionsCount,
+      cetusVerified: cetusData.cetusVerified,
+      aerodromePositionsCount: aerodromeData.aerodromePositionsCount,
+      aerodromeVerified: aerodromeData.aerodromeVerified
     };
     
     return NextResponse.json(lpPositions);
@@ -155,4 +183,4 @@ export async function GET() {
   }
 }
 
-export const revalidate = 30;
+export const revalidate = 900; // Cache for 15 minutes
